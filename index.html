@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Banking Simulation - Bank Davit Kurniawan Indonesia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>Global Banking Simulation</span>
+            </div>
+            <div class="bank-target">
+                <img src="https://flagcdn.com/w40/id.png" alt="Indonesia" class="flag">
+                <span>Bank Davit Kurniawan Indonesia</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Global Banks -->
+            <aside class="banks-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-university"></i> Global Central Banks</h3>
+                    <div class="panel-controls">
+                        <button class="btn-icon" id="refreshBanks">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="banks-list" id="banksList">
+                    <!-- Banks will be populated by JavaScript -->
+                </div>
+            </aside>
+
+            <!-- Center - World Map -->
+            <section class="map-container">
+                <div class="map-controls">
+                    <button class="btn-control" id="playPause">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="btn-control" id="reset">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn-control" id="toggle3D">
+                        <i class="fas fa-cube"></i>
+                    </button>
+                    <div class="speed-control">
+                        <label>Speed:</label>
+                        <input type="range" id="speedSlider" min="1" max="10" value="3">
+                        <span id="speedValue">3x</span>
+                    </div>
+                </div>
+                
+                <div class="world-map" id="worldMap">
+                    <canvas id="mapCanvas"></canvas>
+                    <div class="map-overlay">
+                        <div class="bank-target-marker" id="targetMarker">
+                            <div class="marker-pulse"></div>
+                            <div class="marker-content">
+                                <img src="https://flagcdn.com/w20/id.png" alt="ID">
+                                <span>Bank Davit Kurniawan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Dashboard -->
+            <aside class="dashboard-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-chart-line"></i> Real-time Dashboard</h3>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalVolume">$0B</div>
+                            <div class="stat-label">Total Volume</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="transactionCount">0</div>
+                            <div class="stat-label">Transactions</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="tps">0</div>
+                            <div class="stat-label">TPS</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="avgTransaction">$0M</div>
+                            <div class="stat-label">Avg Transaction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="transaction-log">
+                    <h4>Recent Transactions</h4>
+                    <div class="log-container" id="transactionLog">
+                        <!-- Transaction log entries will be populated by JavaScript -->
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Particle Container -->
+        <div class="particle-container" id="particleContainer">
+            <!-- Money particles will be created here -->
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading Global Banking Network...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://unpkg.com/topojson@3.0.2/dist/topojson.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
